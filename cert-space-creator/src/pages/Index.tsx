@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import Layout from '@/components/Layout';
 import Hero from '@/components/Hero';
@@ -14,35 +13,26 @@ import Contact from '@/components/Contact';
 
 const Index: React.FC = () => {
   useEffect(() => {
-    // For scroll animation
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-fade-in');
-          observer.unobserve(entry.target);
-        }
-      });
-    };
+    // Scroll reveal using IntersectionObserver
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
 
-    const observer = new IntersectionObserver(handleIntersection, {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.1,
-    });
+    const elements = document.querySelectorAll('.reveal');
+    elements.forEach(el => observer.observe(el));
 
-    document.querySelectorAll('.animate-on-scroll').forEach((element) => {
-      observer.observe(element);
-    });
-
-    return () => {
-      document.querySelectorAll('.animate-on-scroll').forEach((element) => {
-        observer.unobserve(element);
-      });
-    };
+    return () => elements.forEach(el => observer.unobserve(el));
   }, []);
 
   return (
-    <div className="">
     <Layout>
       <Hero />
       <About />
@@ -55,7 +45,6 @@ const Index: React.FC = () => {
       <CTA />
       <Contact />
     </Layout>
-    </div>
   );
 };
 

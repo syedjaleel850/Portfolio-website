@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -9,7 +8,7 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-secondary/50">
+    <div className="min-h-screen" style={{ background: 'hsl(222, 47%, 4%)' }}>
       <Navbar />
       <main>
         {children}
