@@ -58,8 +58,8 @@ const Hero: React.FC = () => {
   ];
 
   const stats = [
-    { value: '2+', label: 'Years Coding' },
-    { value: '10+', label: 'Projects Built' },
+    { value: '1+', label: 'Years Coding' },
+    { value: '5+', label: 'Projects Built' },
     { value: '3', label: 'Internships' },
   ];
 
